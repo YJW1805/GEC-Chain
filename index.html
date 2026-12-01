@@ -14,8 +14,7 @@
       <div class="nav-links">
         <a href="#abstract">Abstract</a>
         <a href="#method">Method</a>
-        <a href="#results">Results</a>
-        <a href="#qualitative">Qualitative</a>
+        <a href="#results">Result</a>
         <a href="#citation">Citation</a>
       </div>
     </nav>
@@ -38,7 +37,7 @@
     <section class="teaser-section" aria-labelledby="teaser-title">
       <div class="content content-figure">
         <div class="section-heading section-heading-center">
-          <h2 id="teaser-title">Evidence that agrees across relations</h2>
+          <h2 id="teaser-title">From Isolated Views to Coherent 3D Evidence</h2>
         </div>
         <figure class="paper-figure teaser-figure">
           <div class="figure-scroll">
@@ -64,39 +63,20 @@
         <div class="section-heading">
           <p class="section-kicker">Method</p>
           <h2 id="method-title">From a view graph to an evidence chain</h2>
-          <p>GEC organizes visual evidence at two levels: each relation receives grounded candidate views, then the full query receives a consistent chain.</p>
         </div>
         <figure class="paper-figure">
           <div class="figure-scroll">
             <img src="method.jpg" width="3360" height="1937" loading="lazy" alt="GEC pipeline showing geometric view graph construction, relation-wise candidate evidence retrieval, and identity-aware evidence chain composition.">
           </div>
-          <figcaption><strong>Figure 2:</strong> Overview of the GEC framework. A geometric view graph supports relation-wise routing and verification of edge-indexed co-visible observations, producing evidence candidates. These candidates are jointly composed under identity and view-transition constraints into a spatially coherent evidence chain for downstream 3D reasoning.</figcaption>
+          <figcaption class="method-caption"><strong>Figure 2:</strong> Overview of the GEC framework. A geometric view graph supports relation-wise routing and verification of edge-indexed co-visible observations, producing evidence candidates. These candidates are jointly composed under identity and view-transition constraints into a spatially coherent evidence chain for downstream 3D reasoning.</figcaption>
         </figure>
-        <div class="method-steps">
-          <article>
-            <span class="step-number" aria-hidden="true">01</span>
-            <h3>Build the view graph</h3>
-            <p>Instantiate query-relevant 3D objects and connect pairs through views in which both objects are visible.</p>
-          </article>
-          <article>
-            <span class="step-number" aria-hidden="true">02</span>
-            <h3>Retrieve relation evidence</h3>
-            <p>Route each subject–object relation to the corresponding edges and verify the indexed views with a multimodal model.</p>
-          </article>
-          <article>
-            <span class="step-number" aria-hidden="true">03</span>
-            <h3>Compose a coherent chain</h3>
-            <p>Jointly select evidence with consistent object identities, projected scales, and camera transitions.</p>
-          </article>
-        </div>
       </div>
     </section>
 
     <section id="results" class="section" aria-labelledby="results-title">
       <div class="content content-wide">
         <div class="section-heading">
-          <p class="section-kicker">Experiments</p>
-          <h2 id="results-title">Results across four benchmarks</h2>
+          <h2 id="results-title">Result</h2>
         </div>
 
         <div class="benchmark-summary" aria-label="GEC headline results">
@@ -122,7 +102,7 @@
                 <tr><th scope="row">SeeGround</th><td>Zero-shot</td><td>75.7</td><td>68.9</td><td>34.0</td><td>30.0</td><td>44.1</td><td>39.4</td></tr>
                 <tr><th scope="row">SeqVLM</th><td>Zero-shot</td><td>77.3</td><td>72.7</td><td>47.8</td><td>41.3</td><td>55.6</td><td>49.6</td></tr>
                 <tr><th scope="row">SPAZER</th><td>Zero-shot</td><td>80.9</td><td>72.3</td><td>51.7</td><td>43.4</td><td>57.2</td><td>48.8</td></tr>
-                <tr class="ours-row"><th scope="row">GEC (Ours)</th><td>Zero-shot</td><td>83.7</td><td>76.9</td><td>53.1</td><td>47.3</td><td>59.1</td><td>53.2</td></tr>
+                <tr class="ours-row"><th scope="row">GEC (Ours)</th><td>Zero-shot</td><td class="best-score">83.7</td><td class="best-score">76.9</td><td class="best-score">53.1</td><td class="best-score">47.3</td><td class="best-score">59.1</td><td class="best-score">53.2</td></tr>
               </tbody>
             </table>
           </div>
@@ -130,88 +110,37 @@
         </div>
 
         <div class="result-table-block">
-          <h3>Multi3DRefer</h3>
-          <div class="table-scroll" role="region" aria-label="Multi3DRefer validation results table" tabindex="0">
-            <table class="result-table result-table-multi">
+          <h3>Multi3DRefer, ScanQA, and SQA3D</h3>
+          <div class="table-scroll" role="region" aria-label="Multi3DRefer, ScanQA, and SQA3D results table" tabindex="0">
+            <table class="result-table">
               <thead>
-                <tr><th scope="col" rowspan="2">Method</th><th scope="col" rowspan="2">Supervision</th><th scope="colgroup">ZT w/o D</th><th scope="colgroup">ZT w/D</th><th scope="colgroup" colspan="2">ST w/o D</th><th scope="colgroup" colspan="2">ST w/D</th><th scope="colgroup" colspan="2">MT</th><th scope="colgroup" colspan="2">ALL</th></tr>
-                <tr><th scope="col">F1</th><th scope="col">F1</th><th scope="col">F1@0.25</th><th scope="col">F1@0.5</th><th scope="col">F1@0.25</th><th scope="col">F1@0.5</th><th scope="col">F1@0.25</th><th scope="col">F1@0.5</th><th scope="col">F1@0.25</th><th scope="col">F1@0.5</th></tr>
+                <tr><th scope="col" rowspan="2">Method</th><th scope="col" rowspan="2">Supervision</th><th scope="colgroup" colspan="2">Multi3DRefer (ALL)</th><th scope="colgroup" colspan="2">ScanQA</th><th scope="colgroup">SQA3D (Overall)</th></tr>
+                <tr><th scope="col">F1@0.25</th><th scope="col">F1@0.5</th><th scope="col">CIDEr</th><th scope="col">EM</th><th scope="col">EM</th></tr>
               </thead>
               <tbody>
-                <tr><th scope="row">M3DRef-CLIP</th><td>Fully</td><td>81.8</td><td>39.4</td><td>53.5</td><td>47.8</td><td>34.6</td><td>30.6</td><td>43.6</td><td>37.9</td><td>42.8</td><td>38.4</td></tr>
-                <tr><th scope="row">Chat-Scene</th><td>Fully</td><td>90.3</td><td>62.6</td><td>82.9</td><td>75.9</td><td>49.1</td><td>44.5</td><td>45.7</td><td>41.1</td><td>57.1</td><td>52.4</td></tr>
-                <tr><th scope="row">Video-3D-LLM</th><td>Fully</td><td>94.7</td><td>78.5</td><td>82.6</td><td>73.4</td><td>52.1</td><td>47.2</td><td>40.8</td><td>35.7</td><td>58.0</td><td>52.7</td></tr>
-                <tr><th scope="row">Ross3D</th><td>Fully</td><td>93.6</td><td>77.8</td><td>80.2</td><td>72.1</td><td>54.7</td><td>49.6</td><td>44.3</td><td>39.1</td><td>59.6</td><td>54.3</td></tr>
-                <tr><th scope="row">3DRS</th><td>Fully</td><td>95.6</td><td>79.4</td><td>79.6</td><td>71.4</td><td>57.0</td><td>51.3</td><td>43.0</td><td>37.8</td><td>60.4</td><td>54.9</td></tr>
-                <tr class="ours-row"><th scope="row">GEC (Ours)</th><td>Zero-Shot</td><td>82.4</td><td>66.6</td><td>72.5</td><td>67.0</td><td>48.2</td><td>43.9</td><td>52.2</td><td>46.5</td><td>57.0</td><td>52.5</td></tr>
+                <tr><th scope="row">M3DRef-CLIP</th><td>Fully</td><td>42.8</td><td>38.4</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td></tr>
+                <tr><th scope="row">ScanQA</th><td>Fully</td><td>&#8212;</td><td>&#8212;</td><td>64.9</td><td>21.1</td><td>&#8212;</td></tr>
+                <tr><th scope="row">SQA3D</th><td>Fully</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>&#8212;</td><td>46.6</td></tr>
+                <tr><th scope="row">Chat-Scene</th><td>Fully</td><td>57.1</td><td>52.4</td><td>87.7</td><td>21.6</td><td>54.6</td></tr>
+                <tr><th scope="row">Video-3D-LLM</th><td>Fully</td><td>58.0</td><td>52.7</td><td>102.1</td><td>30.1</td><td>58.6</td></tr>
+                <tr><th scope="row">Ross3D</th><td>Fully</td><td>59.6</td><td>54.3</td><td>107.0</td><td>30.8</td><td>63.0</td></tr>
+                <tr><th scope="row">3DRS</th><td>Fully</td><td class="best-score">60.4</td><td class="best-score">54.9</td><td>104.8</td><td>30.3</td><td>60.6</td></tr>
+                <tr><th scope="row">Agent3D-Zero</th><td>Zero-Shot</td><td>&#8212;</td><td>&#8212;</td><td>71.8</td><td>17.5</td><td>&#8212;</td></tr>
+                <tr><th scope="row">SpatialPrompting</th><td>Zero-Shot</td><td>&#8212;</td><td>&#8212;</td><td>87.7</td><td>27.3</td><td>52.7</td></tr>
+                <tr class="ours-row"><th scope="row">GEC (Ours)</th><td>Zero-Shot</td><td>57.0</td><td>52.5</td><td class="best-score">98.3</td><td class="best-score">29.6</td><td class="best-score">55.9</td></tr>
               </tbody>
             </table>
           </div>
-          <p class="table-note">Table 6: Quantitative comparison results on the Multi3DRefer validation set.</p>
+          <p class="table-note">Table 2: Quantitative comparison on Multi3DRefer (ALL), ScanQA, and SQA3D (Overall).</p>
         </div>
 
-        <div class="result-table-block">
-          <h3>ScanQA and SQA3D</h3>
-          <div class="table-scroll" role="region" aria-label="ScanQA and SQA3D results table" tabindex="0">
-            <table class="result-table result-table-qa">
-              <thead>
-                <tr><th scope="col" rowspan="2">Method</th><th scope="col" rowspan="2">Supervision</th><th scope="colgroup" colspan="5">ScanQA</th><th scope="colgroup" colspan="7">SQA3D</th></tr>
-                <tr><th scope="col">CIDEr</th><th scope="col">BLEU-4</th><th scope="col">METEOR</th><th scope="col">ROUGE-L</th><th scope="col">EM</th><th scope="col">What</th><th scope="col">Is</th><th scope="col">How</th><th scope="col">Can</th><th scope="col">Which</th><th scope="col">Other</th><th scope="col">Overall</th></tr>
-              </thead>
-              <tbody>
-                <tr><th scope="row">ScanQA</th><td>Fully</td><td>64.9</td><td>10.1</td><td>13.1</td><td>33.3</td><td>21.1</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
-                <tr><th scope="row">SQA3D</th><td>Fully</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>31.6</td><td>63.8</td><td>46.0</td><td>69.5</td><td>43.9</td><td>45.3</td><td>46.6</td></tr>
-                <tr><th scope="row">Chat-Scene</th><td>Fully</td><td>87.7</td><td>14.3</td><td>18.0</td><td>41.6</td><td>21.6</td><td>45.4</td><td>67.0</td><td>52.0</td><td>69.5</td><td>49.9</td><td>55.0</td><td>54.6</td></tr>
-                <tr><th scope="row">Video-3D-LLM</th><td>Fully</td><td>102.1</td><td>16.2</td><td>19.8</td><td>49.0</td><td>30.1</td><td>51.1</td><td>72.4</td><td>55.5</td><td>69.8</td><td>51.3</td><td>56.0</td><td>58.6</td></tr>
-                <tr><th scope="row">Ross3D</th><td>Fully</td><td>107.0</td><td>17.9</td><td>20.9</td><td>50.7</td><td>30.8</td><td>56.0</td><td>79.8</td><td>60.6</td><td>70.4</td><td>55.3</td><td>60.1</td><td>63.0</td></tr>
-                <tr><th scope="row">3DRS</th><td>Fully</td><td>104.8</td><td>17.2</td><td>20.5</td><td>49.8</td><td>30.3</td><td>54.4</td><td>75.2</td><td>57.0</td><td>72.2</td><td>49.9</td><td>59.0</td><td>60.6</td></tr>
-                <tr><th scope="row">Agent3D-Zero</th><td>Zero-Shot</td><td>71.8</td><td>4.4</td><td>16.0</td><td>37.0</td><td>17.5</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
-                <tr><th scope="row">SpatialPrompting</th><td>Zero-Shot</td><td>87.7</td><td>10.9</td><td>16.9</td><td>43.4</td><td>27.3</td><td>48.7</td><td>64.3</td><td>53.6</td><td>58.9</td><td>33.6</td><td>55.3</td><td>52.7</td></tr>
-                <tr class="ours-row"><th scope="row">GEC (Ours)</th><td>Zero-Shot</td><td>98.3</td><td>15.4</td><td>18.9</td><td>45.0</td><td>29.6</td><td>56.9</td><td>64.4</td><td>49.5</td><td>59.3</td><td>44.9</td><td>51.7</td><td>55.9</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="table-note">Table 7: Quantitative comparison results on the ScanQA validation set and SQA3D test set.</p>
-        </div>
-
-        <div class="efficiency-callout">
-          <div>
-            <p class="section-kicker">Inference efficiency</p>
-            <h3>32.6 seconds and 5.9k tokens per ScanRefer query</h3>
-            <p>Under the same hardware, inference environment, and core MLLM, the reproduced SeqVLM baseline uses 42.1 seconds and 7.5k tokens per query.</p>
-          </div>
-          <div class="efficiency-stats" aria-label="Efficiency compared with reproduced SeqVLM">
-            <span><strong>22.6%</strong> less time</span>
-            <span><strong>21.3%</strong> fewer tokens</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="qualitative" class="section section-alt" aria-labelledby="qualitative-title">
-      <div class="content content-figure">
-        <div class="section-heading">
-          <p class="section-kicker">Visual examples</p>
-          <h2 id="qualitative-title">Qualitative results across 3D tasks</h2>
-        </div>
-        <div class="qualitative-figures">
+        <div class="result-figure-block">
+          <h3>Qualitative results</h3>
           <figure class="paper-figure">
-            <div class="figure-scroll">
-              <img src="qualitive_exp1.jpg" width="2384" height="1274" loading="lazy" alt="Qualitative examples for Multi3DRefer, ScanRefer, ScanQA, and SQA3D in a 3D indoor scene.">
-            </div>
-            <figcaption><strong>Supplementary Figure 1:</strong> Qualitative results across diverse 3D tasks. GEC achieves accurate target localization on Multi3DRefer and ScanRefer, and demonstrates precise spatial reasoning on ScanQA and SQA3D.</figcaption>
-          </figure>
-          <figure class="paper-figure">
-            <div class="figure-scroll">
+            <a class="figure-link" href="qualitive_exp2.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the cluttered-scene comparison at full size">
               <img src="qualitive_exp2.jpg" width="1590" height="869" loading="lazy" alt="Qualitative comparison of SeqVLM and GEC view selections in a cluttered kitchen scene.">
-            </div>
-            <figcaption><strong>Main paper Figure 3:</strong> Qualitative comparison between SeqVLM (left) and GEC (right) in a cluttered scene.</figcaption>
-          </figure>
-          <figure class="paper-figure">
-            <div class="figure-scroll">
-              <img src="qualitive_exp3.jpg" width="2384" height="1530" loading="lazy" alt="Complex query with multiple nested spatial relations and the corresponding GEC evidence chain.">
-            </div>
-            <figcaption><strong>Supplementary Figure 2:</strong> Qualitative performance of our GEC framework on a complex query. By constructing a spatially coherent evidence chain over the view graph, our model progressively verifies nested spatial relations, enabling precise 3D target localization.</figcaption>
+            </a>
+            <figcaption><strong>Figure 3:</strong> Qualitative comparison between SeqVLM (left) and GEC (right) in a cluttered scene.</figcaption>
           </figure>
         </div>
       </div>
