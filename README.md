@@ -2,6 +2,8 @@
 
 Static project page for **GEC: Graph-Guided Evidence Chain for Zero-Shot 3D Understanding**.
 
+**Live project page:** https://yjw1805.github.io/GEC-Graph-Guided-Evidence-Chain/
+
 The page uses the manuscript's three supplied figures: `intro.jpg`, `method.jpg`, and `qualitive_exp.jpg`. Benchmark numbers are transcribed from the manuscript's results tables. The layout follows the visual structure of the [Agentic Collaborative Cognition project page](https://github.com/ZhangBo135/agentic-collaborative-cognition).
 
 ## Local preview
