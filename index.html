@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="GEC: Graph-Guided Evidence Chain for Zero-Shot 3D Understanding. A project page about relation-wise visual evidence and spatially coherent reasoning.">
+  <meta name="author" content="Jiale He, Jiawang Yang, Feng Chen, Ziqin Zhou, Mingkui Tan, Jinli Yang, Yinjie Lei">
   <title>GEC: Graph-Guided Evidence Chain for Zero-Shot 3D Understanding</title>
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -26,7 +27,28 @@
         <p class="venue">AAAI 2027</p>
         <h1 id="page-title" class="publication-title">GEC: Graph-Guided Evidence Chain</h1>
         <p class="paper-full-title">for Zero-Shot 3D Understanding</p>
-        <p class="publication-note">Anonymous manuscript</p>
+        <div class="authors" aria-label="Authors">
+          <div class="author-row">
+            <span class="author">Jiale He<sup>1*</sup></span>
+            <span class="author">Jiawang Yang<sup>1*</sup></span>
+            <span class="author">Feng Chen<sup>2</sup></span>
+            <span class="author">Ziqin Zhou<sup>2</sup></span>
+          </div>
+          <div class="author-row">
+            <span class="author">Mingkui Tan<sup>3</sup></span>
+            <span class="author">Jinli Yang<sup>1</sup></span>
+            <span class="author">Yinjie Lei<sup>1&#8224;</sup></span>
+          </div>
+        </div>
+        <div class="affiliations" aria-label="Affiliations">
+          <span><sup>1</sup> Sichuan University</span>
+          <span><sup>2</sup> Adelaide University</span>
+          <span><sup>3</sup> South China University of Technology</span>
+        </div>
+        <p class="author-notes">
+          <span><sup>*</sup> Equal contribution</span>
+          <span><sup>&#8224;</sup> Corresponding author</span>
+        </p>
         <div class="actions" aria-label="Project resources">
           <span class="button primary unavailable" aria-disabled="true">arXiv</span>
           <span class="button secondary unavailable" aria-disabled="true">Code</span>
@@ -41,7 +63,7 @@
         </div>
         <figure class="paper-figure teaser-figure">
           <div class="figure-scroll">
-            <img src="intro.jpg" width="3360" height="1587" alt="Comparison of isolated object-centric views with GEC's graph-guided, spatially coherent evidence chain for a chair, table, and radiator query." fetchpriority="high">
+            <img src="abs.jpg" width="3377" height="1617" alt="Comparison of isolated object-centric views with GEC's graph-guided, spatially coherent evidence chain for a chair, table, and radiator query." fetchpriority="high">
           </div>
           <figcaption><strong>Figure 1:</strong> Comparison between existing methods and our proposed GEC framework. Existing methods retrieve object-centric views, which remain isolated and lack spatial coherence. In contrast, GEC yields a spatially coherent evidence chain that supports all relations in the query, enabling complex 3D reasoning.</figcaption>
         </figure>
@@ -66,7 +88,7 @@
         </div>
         <figure class="paper-figure">
           <div class="figure-scroll">
-            <img src="method.jpg" width="3360" height="1937" loading="lazy" alt="GEC pipeline showing geometric view graph construction, relation-wise candidate evidence retrieval, and identity-aware evidence chain composition.">
+            <img src="method.jpg" width="3350" height="1947" loading="lazy" alt="GEC pipeline showing geometric view graph construction, relation-wise candidate evidence retrieval, and identity-aware evidence chain composition.">
           </div>
           <figcaption class="method-caption"><strong>Figure 2:</strong> Overview of the GEC framework. A geometric view graph supports relation-wise routing and verification of edge-indexed co-visible observations, producing evidence candidates. These candidates are jointly composed under identity and view-transition constraints into a spatially coherent evidence chain for downstream 3D reasoning.</figcaption>
         </figure>
@@ -137,8 +159,8 @@
         <div class="result-figure-block">
           <h3>Qualitative results</h3>
           <figure class="paper-figure">
-            <a class="figure-link" href="qualitive_exp2.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the cluttered-scene comparison at full size">
-              <img src="qualitive_exp2.jpg" width="1590" height="869" loading="lazy" alt="Qualitative comparison of SeqVLM and GEC view selections in a cluttered kitchen scene.">
+            <a class="figure-link" href="exp_1.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the cluttered-scene comparison at full size">
+              <img src="exp_1.jpg" width="1599" height="871" loading="lazy" alt="Qualitative comparison of SeqVLM and GEC view selections in a cluttered kitchen scene.">
             </a>
             <figcaption><strong>Figure 3:</strong> Qualitative comparison between SeqVLM (left) and GEC (right) in a cluttered scene.</figcaption>
           </figure>
@@ -151,7 +173,7 @@
         <p class="section-kicker">Citation</p>
         <h2 id="citation-title">Publication details</h2>
         <div class="citation-card">
-          <p>The supplied manuscript is anonymized and does not include a public paper URL or final bibliographic record. Citation details can be added here when available.</p>
+          <p>A formal citation will be added when the public paper record is available.</p>
         </div>
       </div>
     </section>

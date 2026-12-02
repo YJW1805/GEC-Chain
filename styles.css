@@ -123,11 +123,54 @@ h3 {
   font-weight: 620;
   line-height: 1.4;
 }
-.publication-note {
-  margin: 22px 0 0;
-  color: var(--muted);
-  font-size: .94rem;
+.authors {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  margin: 22px auto 0;
+  color: var(--heading);
+  font-size: 1.16rem;
+  font-weight: 650;
+  line-height: 1.45;
 }
+.author-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 23px;
+  row-gap: 4px;
+}
+.author { white-space: nowrap; }
+.author sup {
+  margin-left: 1px;
+  color: var(--kicker);
+  font-size: .7em;
+}
+.affiliations {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 24px;
+  row-gap: 3px;
+  margin: 17px auto 0;
+  color: var(--muted);
+  font-size: .92rem;
+  line-height: 1.45;
+}
+.affiliations span { white-space: nowrap; }
+.affiliations sup { color: var(--heading); }
+.author-notes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 22px;
+  row-gap: 3px;
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: .82rem;
+  line-height: 1.4;
+}
+.author-notes sup { color: var(--heading); }
 .actions {
   display: flex;
   flex-wrap: wrap;
