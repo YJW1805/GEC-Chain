@@ -64,7 +64,9 @@
         </div>
         <figure class="paper-figure teaser-figure">
           <div class="figure-scroll">
-            <img src="abs.jpg" width="3377" height="1617" alt="Comparison of isolated object-centric views with GEC's graph-guided, spatially coherent evidence chain for a chair, table, and radiator query." fetchpriority="high">
+            <a class="figure-link" href="abs.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open Figure 1 as PDF">
+              <img src="abs.svg" width="504" height="238" alt="Comparison of isolated object-centric views with GEC's graph-guided, spatially coherent evidence chain for a chair, table, and radiator query." fetchpriority="high">
+            </a>
           </div>
           <figcaption><strong>Figure 1:</strong> Comparison between existing methods and our proposed GEC framework. Existing methods retrieve object-centric views, which remain isolated and lack spatial coherence. In contrast, GEC yields a spatially coherent evidence chain that supports all relations in the query, enabling complex 3D reasoning.</figcaption>
         </figure>
@@ -89,7 +91,9 @@
         </div>
         <figure class="paper-figure">
           <div class="figure-scroll">
-            <img src="method.jpg" width="3350" height="1947" loading="lazy" alt="GEC pipeline showing geometric view graph construction, relation-wise candidate evidence retrieval, and identity-aware evidence chain composition.">
+            <a class="figure-link" href="method.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open Figure 2 as PDF">
+              <img src="method.svg" width="504" height="291" loading="lazy" alt="GEC pipeline showing geometric view graph construction, relation-wise candidate evidence retrieval, and identity-aware evidence chain composition.">
+            </a>
           </div>
           <figcaption class="method-caption"><strong>Figure 2:</strong> Overview of the GEC framework. A geometric view graph supports relation-wise routing and verification of edge-indexed co-visible observations, producing evidence candidates. These candidates are jointly composed under identity and view-transition constraints into a spatially coherent evidence chain for downstream 3D reasoning.</figcaption>
         </figure>
@@ -160,8 +164,8 @@
         <div class="result-figure-block">
           <h3>Qualitative results</h3>
           <figure class="paper-figure">
-            <a class="figure-link" href="exp_1.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the cluttered-scene comparison at full size">
-              <img src="exp_1.jpg" width="1599" height="871" loading="lazy" alt="Qualitative comparison of SeqVLM and GEC view selections in a cluttered kitchen scene.">
+            <a class="figure-link" href="exp_1.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open the cluttered-scene comparison as PDF">
+              <img src="exp_1.svg" width="238" height="130" loading="lazy" alt="Qualitative comparison of SeqVLM and GEC view selections in a cluttered kitchen scene.">
             </a>
             <figcaption><strong>Figure 3:</strong> Qualitative comparison between SeqVLM (left) and GEC (right) in a cluttered scene.</figcaption>
           </figure>
