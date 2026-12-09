@@ -51,7 +51,7 @@
           <span><sup>&#8225;</sup> Corresponding author</span>
         </p>
         <div class="actions" aria-label="Project resources">
-          <span class="button primary unavailable" aria-disabled="true">arXiv</span>
+          <a class="button primary" href="https://arxiv.org/pdf/2612.08437" target="_blank" rel="noopener noreferrer">arXiv</a>
           <span class="button secondary unavailable" aria-disabled="true">Code</span>
         </div>
       </div>
@@ -172,9 +172,21 @@
     <section id="citation" class="section" aria-labelledby="citation-title">
       <div class="content content-reading">
         <p class="section-kicker">Citation</p>
-        <h2 id="citation-title">Publication details</h2>
+        <h2 id="citation-title">BibTeX</h2>
         <div class="citation-card">
-          <p>A formal citation will be added when the public paper record is available.</p>
+          <div class="citation-actions">
+            <button class="button secondary" id="copy-bibtex" type="button">Copy BibTeX</button>
+            <span id="copy-status" class="visually-hidden" role="status" aria-live="polite"></span>
+          </div>
+          <pre id="bibtex"><code>@misc{he2026gecgraphguidedevidencechain,
+  title={GEC: Graph-Guided Evidence Chain for Zero-Shot 3D Understanding},
+  author={Jiale He and Jiawang Yang and Feng Chen and Ziqin Zhou and Mingkui Tan and Jinli Yang and Yinjie Lei},
+  year={2026},
+  eprint={2612.08437},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2612.08437},
+}</code></pre>
         </div>
       </div>
     </section>
@@ -183,5 +195,36 @@
   <footer class="site-footer">
     <div class="content">GEC · Graph-Guided Evidence Chain for Zero-Shot 3D Understanding</div>
   </footer>
+  <script>
+    const copyButton = document.getElementById('copy-bibtex');
+    const copyStatus = document.getElementById('copy-status');
+    let resetCopyLabel;
+
+    copyButton.addEventListener('click', async () => {
+      const bibtex = document.getElementById('bibtex').textContent.trim();
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(bibtex);
+        } else {
+          const field = document.createElement('textarea');
+          field.value = bibtex;
+          field.style.position = 'fixed';
+          field.style.opacity = '0';
+          document.body.appendChild(field);
+          field.select();
+          const copied = document.execCommand('copy');
+          field.remove();
+          if (!copied) throw new Error('Copy failed');
+        }
+        copyButton.textContent = 'Copied!';
+        copyStatus.textContent = 'BibTeX copied to clipboard.';
+      } catch {
+        copyButton.textContent = 'Copy failed';
+        copyStatus.textContent = 'Could not copy BibTeX. Please select and copy it manually.';
+      }
+      clearTimeout(resetCopyLabel);
+      resetCopyLabel = setTimeout(() => { copyButton.textContent = 'Copy BibTeX'; }, 2500);
+    });
+  </script>
 </body>
 </html>
