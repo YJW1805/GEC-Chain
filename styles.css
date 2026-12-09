@@ -362,6 +362,8 @@ h3 {
 .citation-actions { display: flex; justify-content: flex-end; margin-bottom: 14px; }
 .citation-card pre {
   overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   margin: 0;
   padding: 18px;
   border: 1px solid var(--border);

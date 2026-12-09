@@ -6,7 +6,7 @@
   <meta name="description" content="GEC: Graph-Guided Evidence Chain for Zero-Shot 3D Understanding. A project page about relation-wise visual evidence and spatially coherent reasoning.">
   <meta name="author" content="Jiale He, Jiawang Yang, Feng Chen, Ziqin Zhou, Mingkui Tan, Jinli Yang, Yinjie Lei">
   <title>GEC: Graph-Guided Evidence Chain for Zero-Shot 3D Understanding</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261209-1">
 </head>
 <body>
   <header class="site-header">
@@ -198,8 +198,6 @@
   <script>
     const copyButton = document.getElementById('copy-bibtex');
     const copyStatus = document.getElementById('copy-status');
-    let resetCopyLabel;
-
     copyButton.addEventListener('click', async () => {
       const bibtex = document.getElementById('bibtex').textContent.trim();
       try {
@@ -216,14 +214,10 @@
           field.remove();
           if (!copied) throw new Error('Copy failed');
         }
-        copyButton.textContent = 'Copied!';
         copyStatus.textContent = 'BibTeX copied to clipboard.';
       } catch {
-        copyButton.textContent = 'Copy failed';
         copyStatus.textContent = 'Could not copy BibTeX. Please select and copy it manually.';
       }
-      clearTimeout(resetCopyLabel);
-      resetCopyLabel = setTimeout(() => { copyButton.textContent = 'Copy BibTeX'; }, 2500);
     });
   </script>
 </body>
